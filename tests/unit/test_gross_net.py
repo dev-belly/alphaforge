@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 
 from alphaforge.backtest.engine import BacktestEngine
 from alphaforge.backtest.metrics import gross_returns_from_net
@@ -73,6 +74,12 @@ def _synth_panel(n_days: int = 600, n_assets: int = 20, seed: int = 0) -> Market
         industry=industry,
         benchmark=benchmark,
     )
+
+
+@pytest.mark.parametrize("options", [{}, {"signals": pd.DataFrame()}, {"constructor": object()}])
+def test_missing_strategy_fails_before_rebalancing(options):
+    with pytest.raises(ValueError, match="Provide either"):
+        BacktestEngine(_synth_panel(n_days=20), **options)
 
 
 def _equal_weight_fn(symbols):

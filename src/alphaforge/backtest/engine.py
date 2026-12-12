@@ -217,9 +217,9 @@ class BacktestEngine:
         self.signals = signals
         self.ic = ic
         self.constructor = constructor
-        self.weight_fn = weight_fn or self._default_weight_fn
-        if self.weight_fn is self._default_weight_fn and constructor is None and signals is None:
+        if weight_fn is None and (constructor is None or signals is None):
             raise ValueError("Provide either `constructor` + `signals`, or an explicit `weight_fn`")
+        self.weight_fn = self._default_weight_fn if weight_fn is None else weight_fn
 
     # ------------------------------------------------------------------
     def _default_weight_fn(
